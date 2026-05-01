@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PotFPL | GW35 Wildcard HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f1623;
+    --surface2: #151e2e;
+    --border: #1e2d45;
+    --gold: #f5c842;
+    --cyan: #00d4ff;
+    --magenta: #ff3c78;
+    --green: #00e676;
+    --orange: #ff7043;
+    --purple: #b388ff;
+    --text: #e8edf5;
+    --muted: #7a8ba0;
+    --city: #6eb7ff;
+    --arsenal: #ef3340;
+    --palace: #1b5bc2;
+    --brighton: #0057b8;
+    --leeds: #ffcd00;
+    --villa: #7b003c;
+    --chelsea: #034694;
+    --man-utd: #da291c;
+    --brentford: #e30613;
+    --notts-f: #dd0000;
+    --everton: #003399;
+    --bournemouth: #da291c;
+    --wolves: #fdb913;
+    --newcastle: #241f20;
+    --liverpool: #c8102e;
+    --spurs: #132257;
+    --sunderland: #eb172b;
+    --fulham: #cc0000;
+    --west-ham: #7a263a;
+    --burnley: #80001a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; }
+
+  /* NAV */
+  nav {
+    position:sticky; top:0; z-index:100;
+    background:rgba(7,11,20,0.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding:0 24px; height:52px;
+    display:flex; align-items:center; gap:24px;
+  }
+  .nav-brand { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; color:var(--gold); letter-spacing:-0.5px; }
+  .nav-links { display:flex; gap:4px; }
+  .nav-links a {
+    color:var(--muted); text-decoration:none; font-size:13px; font-weight:500;
+    padding:5px 10px; border-radius:6px; transition:all 0.2s;
+  }
+  .nav-links a:hover { color:var(--text); background:var(--surface); }
+  .deadline-badge {
+    margin-left:auto; background:linear-gradient(135deg,#7c2a2a,#b83232);
+    color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px;
+    letter-spacing:0.5px; animation:pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #070b14 0%, #0d1528 50%, #070b14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+  .hero-eyebrow { font-size:12px; font-weight:600; letter-spacing:2px; color:var(--cyan); text-transform:uppercase; margin-bottom:12px; }
+  .hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,5vw,52px); font-weight:700; line-height:1.1; margin-bottom:16px; }
+  .hero h1 span { color:var(--gold); }
+  .hero-sub { color:var(--muted); font-size:15px; max-width:600px; margin:0 auto 24px; }
+  .hero-meta { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .meta-chip {
+    background:var(--surface); border:1px solid var(--border);
+    padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+  .meta-chip .dot { width:6px; height:6px; border-radius:50%; }
+
+  /* CHIP STRATEGY BARS */
+  .section { padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700;
+    margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+  .section-title::before { content:''; display:block; width:4px; height:22px; background:var(--gold); border-radius:2px; }
+  .chip-bars { display:flex; flex-direction:column; gap:12px; }
+  .chip-bar {
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:16px 20px; cursor:pointer; transition:all 0.2s;
+    display:flex; align-items:center; gap:16px;
+  }
+  .chip-bar:hover { border-color:var(--cyan); transform:translateX(4px); }
+  .chip-bar.active { border-color:var(--gold); background:var(--surface2); }
+  .chip-num { font-size:24px; font-weight:900; color:var(--gold); font-family:'Space Grotesk',sans-serif; min-width:32px; }
+  .chip-name { font-size:16px; font-weight:700; }
+  .chip-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .chip-badges { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .badge {
+    padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase;
+  }
+  .badge-gold { background:#3d2e00; color:var(--gold); border:1px solid #5a4400; }
+  .badge-cyan { background:#002a33; color:var(--cyan); border:1px solid #004d5f; }
+  .badge-green { background:#003320; color:var(--green); border:1px solid #005532; }
+  .badge-red { background:#33000f; color:var(--magenta); border:1px solid #550020; }
+
+  /* PITCH */
+  .tab-bar { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .tab-btn {
+    padding:8px 18px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--muted); font-size:13px; font-weight:600;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .tab-btn.active { background:var(--gold); color:#000; border-color:var(--gold); }
+  .pitch-wrap { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+  .pitch-container {
+    flex:1; min-width:280px; max-width:520px;
+    background: linear-gradient(180deg, #1a4a1a 0%, #1e5520 30%, #1e5520 70%, #1a4a1a 100%);
+    border-radius:16px; padding:20px 16px; position:relative; overflow:hidden;
+  }
+  .pitch-lines {
+    position:absolute; inset:0; pointer-events:none; opacity:0.15;
+  }
+  .pitch-row { display:flex; justify-content:center; gap:8px; margin-bottom:12px; }
+  .bench-label { text-align:center; font-size:11px; color:rgba(255,255,255,0.5); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin:8px 0 10px; border-top:1px dashed rgba(255,255,255,0.2); padding-top:8px; }
+  .player-card {
+    background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px; padding:8px 6px; text-align:center; width:80px;
+    cursor:pointer; transition:all 0.2s; position:relative;
+  }
+  .player-card:hover { border-color:var(--gold); transform:scale(1.05); }
+  .player-card.selected { border-color:var(--gold); background:rgba(245,200,66,0.15); }
+  .jersey { width:36px; height:36px; border-radius:50%; margin:0 auto 4px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; position:relative; }
+  .captain-badge {
+    position:absolute; top:-4px; right:-4px; width:16px; height:16px;
+    border-radius:50%; background:var(--gold); color:#000; font-size:9px;
+    font-weight:900; display:flex; align-items:center; justify-content:center;
+    line-height:1; z-index:2;
+  }
+  .tc-badge { background:var(--magenta); color:#fff; }
+  .dgw-badge {
+    position:absolute; top:-4px; left:-4px; background:#00b34a; color:#fff;
+    font-size:8px; font-weight:900; padding:1px 4px; border-radius:4px; z-index:2;
+  }
+  .player-name { font-size:9px; font-weight:700; color:#fff; line-height:1.2; }
+  .player-fix { font-size:8px; color:rgba(255,255,255,0.6); margin-top:1px; }
+  .player-price { font-size:8px; color:var(--gold); font-weight:600; }
+  .conf-badge {
+    position:absolute; bottom:-4px; right:-4px; background:#ff7043; color:#fff;
+    font-size:7px; font-weight:900; padding:1px 3px; border-radius:3px; z-index:2;
+  }
+
+  /* PLAYER INFO PANEL */
+  .info-panel {
+    flex:0 0 280px; background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:20px; min-height:300px;
+  }
+  .info-default { color:var(--muted); font-size:14px; text-align:center; padding:40px 20px; }
+  .info-name { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; margin-bottom:4px; }
+  .info-team-pos { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  .info-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+  .info-stat { background:var(--surface2); border-radius:8px; padding:10px; text-align:center; }
+  .info-stat-val { font-size:18px; font-weight:800; font-family:'Space Grotesk',sans-serif; }
+  .info-stat-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-top:2px; }
+  .info-keywords { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .kw { background:var(--surface2); border:1px solid var(--border); padding:3px 9px; border-radius:12px; font-size:11px; font-weight:600; color:var(--cyan); }
+  .info-rationale { font-size:12px; color:var(--muted); line-height:1.6; padding:10px; background:var(--surface2); border-radius:8px; border-left:3px solid var(--gold); }
+  .fdr-row { display:flex; gap:4px; margin-bottom:12px; align-items:center; }
+  .fdr-cell { padding:3px 7px; border-radius:5px; font-size:10px; font-weight:700; text-align:center; min-width:48px; }
+  .fdr-lbl { font-size:11px; color:var(--muted); min-width:32px; }
+  .fdr-1 { background:#2d5016; color:#7ee847; }
+  .fdr-2 { background:#1b4a0f; color:#5ed42e; }
+  .fdr-3 { background:#4a3a00; color:#fbbf24; }
+  .fdr-4 { background:#4a1a0a; color:#f87171; }
+  .fdr-5 { background:#3b0808; color:#ef4444; }
+
+  /* DATA TABLE */
+  .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .data-table th { background:var(--surface2); color:var(--muted); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; padding:8px 12px; text-align:left; }
+  .data-table td { padding:8px 12px; border-bottom:1px solid var(--border); }
+  .data-table tr:hover td { background:var(--surface2); }
+  .data-table .team-col { font-weight:700; }
+  td.fdr-cell { border-radius:4px; text-align:center; font-size:11px; font-weight:700; }
+
+  /* CAPTAINCY TABLE */
+  .cap-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .cap-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .cap-gw { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+  .cap-pick { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .cap-rank { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:900; flex-shrink:0; }
+  .r1 { background:var(--gold); color:#000; }
+  .r2 { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+  .r3 { background:var(--surface2); color:var(--cyan); border:1px solid var(--cyan); }
+  .cap-player { font-weight:700; font-size:13px; }
+  .cap-fix { font-size:11px; color:var(--muted); }
+  .cap-reason { font-size:10px; color:var(--muted); margin-top:6px; line-height:1.4; }
+
+  /* LEAGUE TABLE */
+  .league-section { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .league-section table { width:100%; border-collapse:collapse; font-size:12px; }
+  .league-section th { background:var(--surface2); padding:8px 12px; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:0.5px; text-align:left; }
+  .league-section td { padding:7px 12px; border-bottom:1px solid rgba(30,45,69,0.5); }
+  .league-section tr:hover td { background:rgba(255,255,255,0.02); }
+  .rank-badge { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
+  .rank-ucl { background:#003399; color:#fff; }
+  .rank-uel { background:#ff6600; color:#fff; }
+  .rank-uecl { background:#008000; color:#fff; }
+  .rank-rel { background:#cc0000; color:#fff; }
+  .rank-normal { background:var(--surface2); color:var(--muted); }
+  .form-pills { display:flex; gap:2px; }
+  .form-w { background:#1a3a1a; color:#4caf50; width:16px; height:16px; border-radius:3px; font-size:8px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .form-d { background:#2a2a1a; color:#ffc107; width:16px; height:16px; border-radius:3px; font-size:8px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .form-l { background:#3a1a1a; color:#f44336; width:16px; height:16px; border-radius:3px; font-size:8px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .motivation-tag { padding:2px 7px; border-radius:10px; font-size:9px; font-weight:700; }
+  .mot-title { background:#3d2e00; color:var(--gold); }
+  .mot-ucl { background:#0a0a33; color:#6699ff; }
+  .mot-uel { background:#2a1400; color:#ff8c00; }
+  .mot-safe { background:#0a2000; color:#66cc66; }
+  .mot-rel { background:#2a0000; color:#ff6666; }
+  .mot-conf { background:#1a0030; color:#cc88ff; }
+
+  /* FIXTURES TABLE */
+  .fix-table { overflow-x:auto; }
+  .fix-table table { width:100%; border-collapse:collapse; min-width:700px; }
+  .fix-table th { background:var(--surface2); padding:8px 12px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; text-align:left; border-bottom:1px solid var(--border); }
+  .fix-table td { padding:7px 12px; border-bottom:1px solid rgba(30,45,69,0.3); font-size:12px; }
+  .fix-fdr { display:inline-block; padding:2px 8px; border-radius:4px; font-weight:700; font-size:11px; }
+
+  /* CONTEXT CARDS */
+  .ctx-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+  .ctx-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .ctx-title { font-weight:700; font-size:14px; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+  .ctx-title .ico { font-size:18px; }
+  .ctx-item { font-size:12px; color:var(--muted); padding:4px 0; border-bottom:1px solid rgba(30,45,69,0.4); display:flex; gap:6px; }
+  .ctx-item:last-child { border-bottom:none; }
+  .ctx-item strong { color:var(--text); }
+
+  /* NO-CHIP SECTION */
+  .no-chip-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .ft-plan { display:flex; gap:12px; flex-wrap:wrap; }
+  .ft-week { background:var(--surface2); border-radius:10px; padding:12px; flex:1; min-width:160px; }
+  .ft-week h4 { font-size:12px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+  .ft-transfer { background:var(--bg); border-radius:6px; padding:6px 10px; margin-bottom:6px; font-size:12px; }
+  .ft-in { color:var(--green); font-weight:600; }
+  .ft-out { color:var(--magenta); text-decoration:line-through; }
+
+  /* DEFCON */
+  .defcon-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; }
+  .defcon-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+  .defcon-team { font-size:12px; font-weight:700; margin-bottom:4px; }
+  .defcon-score { font-size:28px; font-weight:900; font-family:'Space Grotesk',sans-serif; }
+  .defcon-lbl { font-size:9px; color:var(--muted); text-transform:uppercase; }
+  .dc-great { color:var(--green); }
+  .dc-good { color:var(--cyan); }
+  .dc-avg { color:var(--gold); }
+  .dc-poor { color:var(--orange); }
+  .dc-bad { color:var(--magenta); }
+
+  /* FOOTER */
+  footer { text-align:center; padding:32px 24px; color:var(--muted); font-size:12px; border-top:1px solid var(--border); }
+
+  @media(max-width:640px) {
+    nav { padding:0 12px; }
+    .cap-grid { grid-template-columns:1fr 1fr; }
+    .player-card { width:66px; }
+    .jersey { width:30px; height:30px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">⚽ PotFPL</span>
+  <div class="nav-links">
+    <a href="#chips">Chips</a>
+    <a href="#squads">Squads</a>
+    <a href="#captaincy">Captaincy</a>
+    <a href="#fixtures">Fixtures</a>
+    <a href="#table">Table</a>
+    <a href="#nochip">No Chip</a>
+  </div>
+  <span class="deadline-badge">⏰ DEADLINE: Fri 1 May 18:30 BST</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">PotFPL Analysis · GW35–38 Run-In</div>
+  <h1>Wildcard <span>GW35</span><br>Strategy Hub</h1>
+  <p class="hero-sub">Data-driven analysis for the final four gameweeks. DGW36 confirmed for Man City & Crystal Palace. Arsenal vs Man City neck-and-neck for the title.</p>
+  <div class="hero-meta">
+    <span class="meta-chip"><span class="dot" style="background:var(--gold)"></span>DGW36: City + Palace</span>
+    <span class="meta-chip"><span class="dot" style="background:var(--magenta)"></span>Burned: Wolves &amp; Burnley</span>
+    <span class="meta-chip"><span class="dot" style="background:var(--cyan)"></span>Title: ARS 73pts vs MCI 71pts</span>
+    <span class="meta-chip"><span class="dot" style="background:var(--green)"></span>Rel Battle: Spurs (34) vs WHU (36)</span>
+  </div>
+</div>
+
+<!-- CHIP STRATEGY -->
+<div class="section" id="chips">
+  <div class="section-title">Chip Strategy Paths</div>
+  <div class="chip-bars">
+    <div class="chip-bar active" onclick="showPath(1)">
+      <div class="chip-num">1</div>
+      <div>
+        <div class="chip-name">WC35 → BB36 (Volume)</div>
+        <div class="chip-sub">Wildcard GW35, Bench Boost in DGW36. Maximise doublers — 6 players score twice. Best for rank gain.</div>
+      </div>
+      <div class="chip-badges">
+        <span class="badge badge-gold">BEST VOLUME</span>
+        <span class="badge badge-cyan">BB36</span>
+      </div>
+    </div>
+    <div class="chip-bar" onclick="showPath(2)">
+      <div class="chip-num">2</div>
+      <div>
+        <div class="chip-name">WC35 → TC36 (Ceiling)</div>
+        <div class="chip-sub">Wildcard GW35, Triple Captain Haaland in DGW36. Ceiling play — Haaland could score 3x in his double. High risk/reward.</div>
+      </div>
+      <div class="chip-badges">
+        <span class="badge badge-red">CEILING PLAY</span>
+        <span class="badge badge-cyan">TC36</span>
+      </div>
+    </div>
+    <div class="chip-bar" onclick="showPath(3)">
+      <div class="chip-num">3</div>
+      <div>
+        <div class="chip-name">WC35 → BB37 (Alt Path)</div>
+        <div class="chip-sub">Wildcard GW35, save Bench Boost for GW37 where Man City visit Brentford and better single-GW fixtures abound.</div>
+      </div>
+      <div class="chip-badges">
+        <span class="badge badge-green">ALT PATH</span>
+        <span class="badge badge-cyan">BB37</span>
+      </div>
+    </div>
+    <div class="chip-bar" onclick="showPath(4)">
+      <div class="chip-num">4</div>
+      <div>
+        <div class="chip-name">No Chip (Free Transfers Only)</div>
+        <div class="chip-sub">For managers who played WC32 + BB33 + FH34. Surgical FT usage to pivot into DGW36 doublers from existing squad.</div>
+      </div>
+      <div class="chip-badges">
+        <span class="badge badge-red">NO CHIP</span>
+        <span class="badge badge-green">FT ONLY</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SQUAD VIEWER -->
+<div class="section" id="squads">
+  <div class="section-title">WC35 Squad Selector</div>
+
+  <!-- SQUAD A / B tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchSquad('A')">Squad A — WC+BB36 (Volume)</button>
+    <button class="tab-btn" onclick="switchSquad('B')">Squad B — WC+TC36 (Ceiling)</button>
+    <button class="tab-btn" onclick="switchSquad('C')">Squad C — WC+BB37 (Alt)</button>
+  </div>
+
+  <div class="pitch-wrap">
+    <div class="pitch-container" id="pitchEl">
+      <!-- Rendered by JS -->
+      <svg class="pitch-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <rect x="10" y="5" width="80" height="90" rx="2" fill="none" stroke="white" stroke-width="0.5"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="white" stroke-width="0.5"/>
+        <circle cx="50" cy="50" r="12" fill="none" stroke="white" stroke-width="0.5"/>
+        <rect x="25" y="5" width="50" height="14" fill="none" stroke="white" stroke-width="0.4"/>
+        <rect x="25" y="81" width="50" height="14" fill="none" stroke="white" stroke-width="0.4"/>
+      </svg>
+      <div id="pitchRows"></div>
+    </div>
+
+    <div class="info-panel" id="infoPanel">
+      <div class="info-default">
+        👆 Click a player card to see detailed analysis, stats, and selection rationale
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);">
+    <span><span style="color:var(--gold);font-weight:700">C</span> Captain &nbsp;<span style="color:var(--magenta);font-weight:700">TC</span> Triple Captain &nbsp;<span style="background:#00b34a;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700">2x</span> DGW36 &nbsp;<span style="background:#ff7043;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700">CL</span> Conference League</span>
+  </div>
+</div>
+
+<!-- DEFCON -->
+<div class="section" id="defcon">
+  <div class="section-title">DefCon Ratings (Last 5 GWs)</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Defensive Contribution metric — combines CS points + saves + bonus. Higher = more FPL defensive output. Threshold for regular returns: ~10+.</p>
+  <div class="defcon-grid">
+    <div class="defcon-card"><div class="defcon-team">Man City</div><div class="defcon-score dc-good">42</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Arsenal</div><div class="defcon-score dc-great">51</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Crystal Palace</div><div class="defcon-score dc-good">38</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Liverpool</div><div class="defcon-score dc-great">47</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Brighton</div><div class="defcon-score dc-avg">34</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Leeds Utd</div><div class="defcon-score dc-avg">36</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Nottm Forest</div><div class="defcon-score dc-good">41</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Everton</div><div class="defcon-score dc-avg">35</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Brentford</div><div class="defcon-score dc-poor">27</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">West Ham</div><div class="defcon-score dc-poor">25</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Chelsea</div><div class="defcon-score dc-avg">31</div><div class="defcon-lbl">Last 5 GW</div></div>
+    <div class="defcon-card"><div class="defcon-team">Fulham</div><div class="defcon-score dc-poor">26</div><div class="defcon-lbl">Last 5 GW</div></div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:12px;">⚠️ Key Insight: O'Reilly (MCI, DEF) has registered DEFCON 10,11,10,10 in last 4 GWs — consistently approaching the threshold. Arsenal's Gabriel leads all defenders in raw DefCon output this season. Van Dijk (LIV) outperforms Struijk in pure DefCon metrics.</p>
+</div>
+
+<!-- CAPTAINCY -->
+<div class="section" id="captaincy">
+  <div class="section-title">Captaincy Guide: GW35–38</div>
+  <div class="cap-grid">
+    <div class="cap-card">
+      <div class="cap-gw">🎯 GW35</div>
+      <div class="cap-pick"><span class="cap-rank r1">C</span><div><div class="cap-player">Haaland</div><div class="cap-fix">MCI vs EVE (H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r2">VC</span><div><div class="cap-player">B. Fernandes</div><div class="cap-fix">MUN vs LIV (H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r3">DIFF</span><div><div class="cap-player">Thiago / DCL</div><div class="cap-fix">BRE(H) / LEE vs BUR</div></div></div>
+      <div class="cap-reason">Haaland back-to-back scorer, Everton concede 2+ in last 2. If LIV fixture puts you off Bruno, Thiago has huge upside home vs West Ham.</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-gw">🎯 GW36 DGW</div>
+      <div class="cap-pick"><span class="cap-rank r1">TC/C</span><div><div class="cap-player">Haaland</div><div class="cap-fix">MCI vs BRE(H) + CRY(H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r2">VC</span><div><div class="cap-player">O'Reilly</div><div class="cap-fix">MCI vs BRE(H) + CRY(H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r3">DIFF</span><div><div class="cap-player">Cherki</div><div class="cap-fix">MCI 2× diff</div></div></div>
+      <div class="cap-reason">TC ceiling: Haaland 2 games = 14+ pts potential, triple him = 21-28 ceiling. O'Reilly is the lower-owned TC punt. Both City home games make any City starter elite captaincy.</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-gw">🎯 GW37</div>
+      <div class="cap-pick"><span class="cap-rank r1">C</span><div><div class="cap-player">B. Fernandes</div><div class="cap-fix">MUN vs WHU (H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r2">VC</span><div><div class="cap-player">Haaland</div><div class="cap-fix">MCI vs BOU (A)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r3">DIFF</span><div><div class="cap-player">Bowen</div><div class="cap-fix">WHU vs MUN (A)</div></div></div>
+      <div class="cap-reason">Bruno at Old Trafford vs struggling West Ham. WHU travel to OT in desperate relegation fight — Man Utd motivation high. Haaland vs Bournemouth also strong return potential.</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-gw">🎯 GW38</div>
+      <div class="cap-pick"><span class="cap-rank r1">C</span><div><div class="cap-player">Haaland</div><div class="cap-fix">MCI vs AVL (H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r2">VC</span><div><div class="cap-player">B. Fernandes</div><div class="cap-fix">MUN vs BRE (H)</div></div></div>
+      <div class="cap-pick"><span class="cap-rank r3">DIFF</span><div><div class="cap-player">Bowen</div><div class="cap-fix">WHU vs ? (season finale)</div></div></div>
+      <div class="cap-reason">Final day — if title still alive, Haaland will be first-choice. Villa have Europa League motivation but City at home is the strongest end-of-season captaincy candidate.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FIXTURE TABLE GW35-38 -->
+<div class="section" id="fixtures">
+  <div class="section-title">GW35–38 Full Fixture Grid</div>
+  <div class="fix-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>GW35 (1-4 May)</th>
+          <th>GW36 DGW (9-13 May)</th>
+          <th>GW37 (17-18 May)</th>
+          <th>GW38 (24 May)</th>
+          <th>Europe?</th>
+        </tr>
+      </thead>
+      <tbody id="fixtureBody"></tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:10px;">FDR colour: <span class="fix-fdr fdr-1">1=Easy</span> <span class="fix-fdr fdr-2">2=Good</span> <span class="fix-fdr fdr-3">3=Med</span> <span class="fix-fdr fdr-4">4=Hard</span> <span class="fix-fdr fdr-5">5=Brutal</span> | DGW = Double Gameweek | * Palace &amp; City double in GW36</p>
+</div>
+
+<!-- LEAGUE TABLE -->
+<div class="section" id="table">
+  <div class="section-title">Premier League Table (After GW34)</div>
+  <div class="league-section">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Form</th><th>Status</th><th>FPL Motivation</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:10px;">Burnley &amp; Wolves already relegated. Third spot between Spurs (34pts) &amp; West Ham (36pts). Arsenal lead City by 2pts entering the final 4 GWs.</p>
+</div>
+
+<!-- RUN-IN CONTEXT -->
+<div class="section">
+  <div class="section-title">Run-In Context</div>
+  <div class="ctx-grid">
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🏆</span>Title Race</div>
+      <div class="ctx-item"><strong>Arsenal</strong> 73pts (P34) — 2pt lead, FUL(H) GW35</div>
+      <div class="ctx-item"><strong>Man City</strong> 71pts (P33) — game in hand, EVE(A) GW35</div>
+      <div class="ctx-item">City have DGW36 = huge pts opportunity to leapfrog</div>
+      <div class="ctx-item">Arsenal GW38: CRY(A) — cagey if both need points</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🔵</span>UCL Race (Pos 2-4)</div>
+      <div class="ctx-item"><strong>Man Utd</strong> 61pts — 3rd, LIV(H) GW35 big game</div>
+      <div class="ctx-item"><strong>Liverpool</strong> 58pts — 4th, MUN(A) GW35 must-win</div>
+      <div class="ctx-item"><strong>Aston Villa</strong> 58pts — 5th, TH (A) GW35</div>
+      <div class="ctx-item">All 3 separated by 3pts — explosive run-in likely</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🟠</span>Europa League (5-6)</div>
+      <div class="ctx-item"><strong>Brighton</strong> 54pts — fighting hard for 5th-6th</div>
+      <div class="ctx-item"><strong>Chelsea</strong> 51pts — NEW(H) GW35</div>
+      <div class="ctx-item">Brighton vs Newcastle key for European ambitions</div>
+      <div class="ctx-item">Everton lurking at 7th — cup spot still possible</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🟣</span>Conference League</div>
+      <div class="ctx-item"><strong>Crystal Palace</strong> — UECL SF 2nd leg 7 May vs Shakhtar</div>
+      <div class="ctx-item">Palace Final 28 May if they qualify — Glasner: NO rotation policy stated</div>
+      <div class="ctx-item">DGW36: Palace vs EVE(H) + MCI(A) — CL risk for away leg</div>
+      <div class="ctx-item"><strong>Avoidance:</strong> Palace midfielders/forwards = CONF risk DGW36</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🔴</span>Relegation Battle</div>
+      <div class="ctx-item"><strong>Burnley</strong> — RELEGATED</div>
+      <div class="ctx-item"><strong>Wolves</strong> — RELEGATED</div>
+      <div class="ctx-item"><strong>Spurs</strong> 34pts (18th) — first win of 2026 finally in GW34</div>
+      <div class="ctx-item"><strong>West Ham</strong> 36pts (17th) — 2pt buffer, desperate football</div>
+      <div class="ctx-item">Spurs vs Villa GW35 = enormous relegation six-pointer</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title"><span class="ico">🏥</span>Key Injuries / Doubts</div>
+      <div class="ctx-item"><strong>Salah</strong> — injury doubt from GW34, uncertain return</div>
+      <div class="ctx-item"><strong>Havertz</strong> — muscular niggle GW34, likely out GW35</div>
+      <div class="ctx-item"><strong>Eze</strong> — returned from injury, fit but rotation risk</div>
+      <div class="ctx-item"><strong>Xavi Simons</strong> — OUT for season (knee)</div>
+      <div class="ctx-item"><strong>Solanke</strong> — miss GW35, Spurs</div>
+    </div>
+  </div>
+</div>
+
+<!-- H2H RECORDS -->
+<div class="section">
+  <div class="section-title">H2H Records — Key GW35 Matchups</div>
+  <div class="ctx-grid">
+    <div class="ctx-card">
+      <div class="ctx-title">Arsenal vs Fulham (H)</div>
+      <div class="ctx-item">Last 6 H2H at Emirates: <strong>W5 D1 L0</strong></div>
+      <div class="ctx-item">Avg goals scored: 2.8/game at home vs Fulham</div>
+      <div class="ctx-item">Fulham: 0 goals in last 3 away to top-4 sides</div>
+      <div class="ctx-item">✅ <strong>Gabriel CS probability: ~55%</strong></div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title">Man City vs Everton (A→H)</div>
+      <div class="ctx-item">City last 5 vs Everton: <strong>W5 — avg 3.2 goals scored</strong></div>
+      <div class="ctx-item">Note: GW35 City travel to Everton (Hill Dickinson)</div>
+      <div class="ctx-item">Haaland: 7G in last 5 City vs Everton appearances</div>
+      <div class="ctx-item">✅ <strong>Haaland captaincy tier-1 GW35</strong></div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title">Man Utd vs Liverpool (H)</div>
+      <div class="ctx-item">Old Trafford last 5 vs Liverpool: <strong>W2 D1 L2</strong></div>
+      <div class="ctx-item">Bruno scores/assists in 3 of last 5 vs Liverpool</div>
+      <div class="ctx-item">Both teams need UCL qualification — goals likely</div>
+      <div class="ctx-item">⚠️ High-scoring affair = both GK/DEF risky</div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title">Leeds vs Burnley (H)</div>
+      <div class="ctx-item">Burnley already relegated, DCL scored vs them earlier this season</div>
+      <div class="ctx-item">Leeds home W5 in last 6 — massive motivation (safety)</div>
+      <div class="ctx-item">Struijk/Van Dijk: Leeds defence vs relegated team</div>
+      <div class="ctx-item">✅ <strong>DCL + Leeds DEF prime GW35 picks</strong></div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title">Brentford vs West Ham (H)</div>
+      <div class="ctx-item">Last 5 H2H: Brentford W3 D1 L1</div>
+      <div class="ctx-item">Thiago (BRE): 3G 1A in last 4 home games</div>
+      <div class="ctx-item">West Ham desperate (relegation) = open game possible</div>
+      <div class="ctx-item">✅ <strong>Thiago captaincy differential GW35</strong></div>
+    </div>
+    <div class="ctx-card">
+      <div class="ctx-title">Aston Villa vs Spurs (H)</div>
+      <div class="ctx-item">Villa home vs bottom clubs: W7 in last 9 seasons</div>
+      <div class="ctx-item">Spurs: 1 win in 2026 PL until GW34 — fragile</div>
+      <div class="ctx-item">Rogers (Villa): TOT(H) = prime set-up fixture</div>
+      <div class="ctx-item">✅ <strong>Rogers / Watkins excellent vs Spurs</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- NO CHIP PATH -->
+<div class="section" id="nochip">
+  <div class="section-title">Path 4: No Chip (WC32+BB33+FH34 Managers)</div>
+  <div class="no-chip-box">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">If you've burned all chips, the objective is surgical FT use to maximise DGW36. Aim to convert 2-3 players into City/Palace doublers over GW35-36 using rolled transfers.</p>
+    <div class="ft-plan">
+      <div class="ft-week">
+        <h4>GW35 (1 FT)</h4>
+        <div class="ft-transfer">⬆️ <span class="ft-in">Haaland (if not owned)</span></div>
+        <div class="ft-transfer">⬇️ <span class="ft-out">Non-returner OUT</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">Priority: Lock Haaland for TC/C GW36. Roll if already owned.</p>
+      </div>
+      <div class="ft-week">
+        <h4>GW36 (2 FT if rolled)</h4>
+        <div class="ft-transfer">⬆️ <span class="ft-in">O'Reilly (MCI DGW)</span></div>
+        <div class="ft-transfer">⬆️ <span class="ft-in">Munoz / Palace DEF</span></div>
+        <div class="ft-transfer">⬇️ <span class="ft-out">2× single GW assets</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">TC Haaland if available. Else captain Haaland normally.</p>
+      </div>
+      <div class="ft-week">
+        <h4>GW37 (1-2 FT)</h4>
+        <div class="ft-transfer">⬆️ <span class="ft-in">Rogers / Bowen</span></div>
+        <div class="ft-transfer">⬇️ <span class="ft-out">Palace DGW asset OUT</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">Brighton (WOL H), Villa (NFO H), Man Utd (WHU H) good GW37 fixtures.</p>
+      </div>
+      <div class="ft-week">
+        <h4>GW38 (1 FT)</h4>
+        <div class="ft-transfer">⬆️ <span class="ft-in">Final day premium</span></div>
+        <div class="ft-transfer">⬇️ <span class="ft-out">Weakest asset</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">If title race alive: Haaland/O'Reilly (City H AVL). If consolidated: comfort captain your best attacker.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Built by <strong>PotFPL</strong> · Data sources: FFScout, AllAboutFPL, FPLCopilot, FPL Official API, Premier League · GW35 Deadline: <strong>Fri 1 May 2026, 18:30 BST</strong></p>
+  <p style="margin-top:6px;">Always verify team news and confirmed lineups before deadline. DGW36 confirmed: Man City (BRE H + CRY H) &amp; Crystal Palace (EVE H + MCI A).</p>
+</footer>
+
+<script>
+// ─────────────────────────────────
+// PLAYER DATA
+// ─────────────────────────────────
+const playerInfo = {
+  raya: {
+    name:"Raya", pos:"GKP", team:"Arsenal", price:"£6.1m", own:"51%",
+    stats:{pts30:"28","xGC":"0.62","CS":"4","form":"7.0"},
+    keywords:["Title race","FUL(H) GW35","Arsenal #1","CS prob ~55%","WholeSeasonForm"],
+    rationale:"Arsenal's first-choice GK with title race motivation. Fulham away-form is dire vs top 6. 4 CS in last 7 GWs + aerial dominance. Arsenal's run-in (FUL/WHU/BUR/CRY) is excellent for clean sheet potential.",
+    fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
+  },
+  verbruggen: {
+    name:"Verbruggen", pos:"GKP", team:"Brighton", price:"£5.0m",
+    own:"12%", stats:{pts30:"22","xGC":"0.71","CS":"3","form":"5.5"},
+    keywords:["Brighton Europa push","Cheaper than Henderson","NEW(A) GW35","No CL games","Price value"],
+    rationale:"Key upgrade over Henderson — no Conference League risk, cheaper, and Brighton are fighting for Europa League. NEWcastle away is manageable, then WOL(H)/LEE(A)/MUN(H) to close. Safe differential GKP.",
+    fdr:[3,2,3,3], gws:["NEW(A)","WOL(H)","LEE(A)","MUN(H)"], dgw:false
+  },
+  gabriel: {
+    name:"Gabriel", pos:"DEF", team:"Arsenal", price:"£6.5m",
+    own:"58%", stats:{pts30:"41","xGC":"0.58","cs":"4","form":"8.5"},
+    keywords:["Top scoring DEF","185pts season","FUL(H) CS","Set-piece threat","Title race"],
+    rationale:"Season's highest-scoring defender at 185 points. Set-piece monster — 3 headed goals this season. Arsenal FUL(H) GW35 = ~55% CS probability. Remains essential through all 4 remaining GWs.",
+    fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
+  },
+  oreilly: {
+    name:"O'Reilly", pos:"DEF", team:"Man City", price:"£5.1m",
+    own:"32%", stats:{pts30:"44","xGC":"0.70","cs":"4","form":"9.2"},
+    keywords:["DGW36 2× games","4G 1A last 7","TC36 PUNT","DefCon 10+ weekly","City essential"],
+    rationale:"4 goals + 1 assist in last 7 GWs, consistently approaching DefCon threshold. DGW36 (BRE H + CRY H) makes him a near must-have. Also a legitimate Triple Captain candidate if differentiating from Haaland owners.",
+    fdr:[3,2,2,4], gws:["EVE(A)","BRE(H)+CRY(H)","BOU(A)","AVL(H)"], dgw:true
+  },
+  munoz: {
+    name:"Muñoz", pos:"DEF", team:"Crys. Palace", price:"£5.8m",
+    own:"14%", stats:{pts30:"32","xGC":"0.85","cs":"3","form":"6.8"},
+    keywords:["DGW36 EVE(H)","4G 3A season","6.1 xGI","UECL semi","Attacking fullback"],
+    rationale:"Palace's most attacking defender — 4G 3A in 24 PL games this season. DGW36 key: EVE(H) is very winnable, MCI(A) is tough but Muñoz will play. UECL semi 7 May: Glasner confirmed nailed players won't rotate. Good DGW value at 5.8m.",
+    fdr:[3,2,4,3], gws:["BOU(A)","EVE(H)+MCI(A)","–","–"], dgw:true, conf:true
+  },
+  vvd: {
+    name:"Van Dijk", pos:"DEF", team:"Liverpool", price:"£6.7m",
+    own:"18%", stats:{pts30:"35","xGC":"0.64","cs":"4","form":"7.2"},
+    keywords:["UCL qualification","DefCon 47 last 5","Set-piece goals","Better than Struijk","LIV form"],
+    rationale:"Liverpool's defensive anchor with UCL qualification on the line. DefCon 47 in last 5 GWs dwarfs Struijk's 36. Set-piece aerial threat. LIV's MUN(A) GW35 is tough but UCL motivation means no passenger mode — VVD returns in big games.",
+    fdr:[4,3,4,3], gws:["MUN(A)","–","CHE(H)","AVL(A)"], dgw:false
+  },
+  tavernier: {
+    name:"Tavernier", pos:"MID", team:"Nottm Forest", price:"£5.4m",
+    own:"7%", stats:{pts30:"31","xGC":"0.75","cs":"3","form":"6.9"},
+    keywords:["Differential 7%","5.1m enabler budget","DefCon 10+ x3","Set piece taker","NFO solid home form"],
+    rationale:"FFScout Scout Picks inclusion for GW35. Nottm Forest away at Burnley (relegated, GW35) is as good as it gets for a clean sheet. Returns in 3 straight GWs, budget enabler at 5.1-5.4m range. Good run-in via fixtures.",
+    fdr:[2,4,2,3], gws:["BUR(A)","–","–","–"], dgw:false
+  },
+  bfernandes: {
+    name:"B. Fernandes", pos:"MID", team:"Man Utd", price:"£10.4m",
+    own:"38%", stats:{pts30:"46","xGI":"1.8","goals":"7","assists":"9"},
+    keywords:["Captain GW35","5 assists last 6","Set-piece maestro","UCL motivation","LIV(H) big game"],
+    rationale:"Only player in last 6 GWs to create more assists than Gross. Captain candidate vs Liverpool at Old Trafford — Man Utd need UCL points. Bruno scores in big match moments. 5 assists in last 6 GWs = consistent route to points.",
+    fdr:[4,3,3,3], gws:["LIV(H)","–","WHU(H)","BRE(H)"], dgw:false
+  },
+  cherki: {
+    name:"Cherki", pos:"MID", team:"Man City", price:"£5.7m",
+    own:"18%", stats:{pts30:"42","xGI":"1.22","goals":"5","assists":"7"},
+    keywords:["DGW36 2× games","10pts vs Arsenal","10pts vs Chelsea","Creative burst","City budget mid"],
+    rationale:"10-pointers in back-to-back GWs vs Arsenal and Chelsea. DGW36 gives two shots at a haul. 1.22 xGI in recent GWs. Budget City midfielder who enables premium spend elsewhere. Don't need triple City to justify — he fits alongside Haaland + O'Reilly.",
+    fdr:[3,2,2,4], gws:["EVE(A)","BRE(H)+CRY(H)","BOU(A)","AVL(H)"], dgw:true
+  },
+  rogers: {
+    name:"Rogers", pos:"MID", team:"Aston Villa", price:"£6.4m",
+    own:"22%", stats:{pts30:"38","xGI":"1.35","goals":"6","assists":"7"},
+    keywords:["TOT(H) GW35","Villa UCL push","Set-piece taker","GW37 NFO(H)","Strong run-in"],
+    rationale:"Villa face Spurs at home in GW35 — Spurs' only win of 2026 was just last week, still very poor away form. Rogers is the set-piece maestro for Villa. UCL motivation drives Villa attack hard in every remaining game.",
+    fdr:[2,3,2,4], gws:["TOT(H)","–","NFO(H)","LIV(A)"], dgw:false
+  },
+  dewsbury_hall: {
+    name:"Dewsbury-Hall", pos:"MID", team:"Everton", price:"£5.1m",
+    own:"9%", stats:{pts30:"28","xGI":"0.95","goals":"8","assist":"5"},
+    keywords:["DGW36 bench role","Bench Boost fodder","8 goals season","Near DefCon threshold","Budget"],
+    rationale:"Cheap DGW36 bench option. 8 league goals this season. DEFCON readings 10,11,10,10 in last 4 GWs — consistently on the threshold. Benched GW35 (City away) then plays as DGW36 Everton midfielder at home to Palace.",
+    fdr:[4,2,3,2], gws:["MCI(A)","EVE(H)","SUN(H)","TOT(A)"], dgw:true
+  },
+  haaland: {
+    name:"Haaland", pos:"FWD", team:"Man City", price:"£14.5m",
+    own:"67%", stats:{pts30:"48","xG":"3.8","goals":"12","form":"11.2"},
+    keywords:["#1 FPL scorer 212pts","TC target GW36","DGW36 2× games","Title race drive","Never miss"],
+    rationale:"212 FPL points — highest scorer this season. Back-to-back goal scorer in GW33/34. City title race means full attacking intensity in every game. TC GW36 with two home games is the ceiling play: could return 20+ triple-captain points.",
+    fdr:[3,2,2,4], gws:["EVE(A)","BRE(H)+CRY(H)","BOU(A)","AVL(H)"], dgw:true
+  },
+  thiago: {
+    name:"I. Thiago", pos:"FWD", team:"Brentford", price:"£7.0m",
+    own:"19%", stats:{pts30:"35","xG":"1.45","goals":"8","form":"7.5"},
+    keywords:["WHU(H) GW35","8 goals season","Set-piece delivery","Captaincy differential","Home form"],
+    rationale:"3G 1A in last 4 home games. West Ham travel to Brentford in desperate relegation form — open game expected. Thiago is a reliable 6-8pt differential captain option. Good budget forward pick with scoring run.",
+    fdr:[2,3,3,3], gws:["WHU(H)","–","BUR(A)","–"], dgw:false
+  },
+  dcl: {
+    name:"Calvert-Lewin", pos:"FWD", team:"Leeds", price:"£6.1m",
+    own:"17%", stats:{pts30:"32","xG":"1.62","goals":"10","form":"7.0"},
+    keywords:["BUR(H) GW35 relegated","xG 1.62 last 3","Leeds safety motivation","Aerial threat","Budget FWD"],
+    rationale:"Over 1 xG in each of his last 3 PL games — the shot volume is building. Leeds vs Burnley GW35: Burnley are relegated, Leeds desperate for mathematical safety. One of the best FDR fixtures of the entire run-in.",
+    fdr:[1,3,2,3], gws:["BUR(H)","–","MCI(H)","–"], dgw:false
+  },
+  saka: {
+    name:"Saka", pos:"MID", team:"Arsenal", price:"£10.2m",
+    own:"35%", stats:{pts30:"40","xGI":"1.55","goals":"11","assists":"8"},
+    keywords:["UCL SFs scorer","Title race motivation","FUL(H) GW35","Right wing terror","Injury watch"],
+    rationale:"Returned to Arsenal squad vs Atletico in UCL SFs after injury. Strong run-in for Arsenal — Fulham, WHU, Burnley, Palace. Title race ensures maximum Arteta selection. Differential vs Bruno if you want Arsenal attacker spine.",
+    fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
+  },
+  gyokeres: {
+    name:"Gyokeres", pos:"FWD", team:"Arsenal", price:"£9.1m",
+    own:"14%", stats:{pts30:"36","xG":"2.1","goals":"12","form":"8.0"},
+    keywords:["Arsenal FWD differential","Scored vs Atletico UCL","Havertz injury covers min","Good Arsenal run-in","Budget vs Saka"],
+    rationale:"Scored in UCL SF vs Atletico. With Havertz out GW35, Gyokeres' minutes are excellent. Arsenal's run-in (FUL/WHU/BUR/CRY) is outstanding. Lower-owned Arsenal forward if you want differential over Saka.",
+    fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
+  },
+  gross: {
+    name:"Gross", pos:"MID", team:"Brighton", price:"£5.5m",
+    own:"11%", stats:{pts30:"30","xGI":"1.1","goals":"3","assists":"5"},
+    keywords:["Set piece taker","5 assists last 6 GWs","Europa League push","Budget enabler","NEW(A) tough but form"],
+    rationale:"Most assists from GW28+ among midfielders outside Bruno Fernandes. Takes corners and free kicks. Brighton's Europa League push gives full-throttle motivation. Affordable at 5.5m.",
+    fdr:[3,2,3,3], gws:["NEW(A)","WOL(H)","LEE(A)","MUN(H)"], dgw:false
+  },
+  bowen: {
+    name:"Bowen", pos:"MID", team:"West Ham", price:"£7.8m",
+    own:"8%", stats:{pts30:"28","xGI":"1.2","goals":"7","assists":"5"},
+    keywords:["Relegation motivation","GW37 MUN(H)","West Ham fight","Differential <10%","Captain punt GW38"],
+    rationale:"Desperate West Ham gives Bowen massive incentive. MUN(H) GW37 if West Ham are still fighting — Bowen will be their talisman. True differential under 10%. Captain punt GW38 if West Ham need a win to stay up.",
+    fdr:[2,3,3,4], gws:["WHU vs BRE(A)","–","MUN(H)","–"], dgw:false
+  },
+  lacroix: {
+    name:"Lacroix", pos:"DEF", team:"Crys. Palace", price:"£5.1m",
+    own:"9%", stats:{pts30:"29","xGC":"0.82","cs":"3","form":"6.2"},
+    keywords:["DGW36 bench option","Palace DEF","UECL semi risk noted","Budget Palace DEF","Bench Boost fodder"],
+    rationale:"Budget Palace defender for DGW36 bench during Bench Boost strategy. EVE(H) fixture especially strong for CS potential. Risk: UECL fixture (7 May) between DGW36 games — fatigue factor for Palace players.",
+    fdr:[3,2,4,3], gws:["BOU(A)","EVE(H)+MCI(A)","–","–"], dgw:true, conf:true
+  }
+};
+
+// ─────────────────────────────────
+// SQUADS (A, B, C)
+// ─────────────────────────────────
+const squads = {
+  A: {
+    label:"Squad A — WC35 + BB36 (Volume)",
+    budget:"£99.8m",
+    doublers:6,
+    gkp:["raya","verbruggen"],
+    def:["gabriel","oreilly","munoz","vvd","tavernier"],
+    mid:["bfernandes","cherki","rogers","saka","dewsbury_hall"],
+    fwd:["haaland","thiago","dcl"],
+    bench:["verbruggen","tavernier","dewsbury_hall","dcl"],
+    captain:"bfernandes", vc:"haaland",
+    note:"6 DGW36 doublers (Haaland, O'Reilly, Cherki, Muñoz, Lacroix swap, DCL). BB36 is the activation chip."
+  },
+  B: {
+    label:"Squad B — WC35 + TC36 (Ceiling)",
+    budget:"£103.0m",
+    doublers:3,
+    gkp:["raya","verbruggen"],
+    def:["gabriel","oreilly","vvd","munoz","tavernier"],
+    mid:["bfernandes","cherki","saka","gross","bowen"],
+    fwd:["haaland","gyokeres","thiago"],
+    bench:["verbruggen","tavernier","gross","gyokeres"],
+    captain:"bfernandes", vc:"haaland", tc:"haaland",
+    note:"TC Haaland GW36 — ceiling of 20-28pts from single player across 2 home games. Fewer doublers but elite premium spine."
+  },
+  C: {
+    label:"Squad C — WC35 + BB37 (Alt Path)",
+    budget:"£99.0m",
+    doublers:4,
+    gkp:["raya","verbruggen"],
+    def:["gabriel","oreilly","vvd","munoz","tavernier"],
+    mid:["bfernandes","cherki","rogers","saka","gross"],
+    fwd:["haaland","dcl","bowen"],
+    bench:["verbruggen","tavernier","gross","bowen"],
+    captain:"bfernandes", vc:"haaland",
+    note:"Save BB for GW37 where Man City face Brentford away and Brighton face Wolves at home — slightly easier single-GW slate."
+  }
+};
+
+let currentSquad = 'A';
+let currentPlayer = null;
+
+function switchSquad(sq) {
+  currentSquad = sq;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['A','B','C'][i] === sq);
+  });
+  renderPitch();
+  clearInfoPanel();
+}
+
+function getJerseyColor(team) {
+  const m = {
+    'Arsenal':'#ef3340','Man City':'#6eb7ff','Crys. Palace':'#1b5bc2',
+    'Brighton':'#0057b8','Leeds':'#ffcd00','Aston Villa':'#7b003c',
+    'Chelsea':'#034694','Man Utd':'#da291c','Brentford':'#e30613',
+    'Nottm Forest':'#dd0000','Everton':'#003399','Bournemouth':'#da291c',
+    'Wolves':'#fdb913','Newcastle':'#241f20','Liverpool':'#c8102e',
+    'Spurs':'#132257','Sunderland':'#eb172b','Fulham':'#cc0000',
+    'West Ham':'#7a263a','Burnley':'#80001a'
+  };
+  return m[team] || '#444';
+}
+
+function getEmoji(pos) {
+  return pos==='GKP' ? '🧤' : pos==='DEF' ? '🛡️' : pos==='MID' ? '⚡' : '⚽';
+}
+
+function renderPitch() {
+  const sq = squads[currentSquad];
+  const bench = sq.bench;
+  let html = '';
+  const rows = [
+    {players:sq.gkp.filter(p=>!bench.includes(p)), label:'GKP'},
+    {players:sq.def.filter(p=>!bench.includes(p)), label:'DEF'},
+    {players:sq.mid.filter(p=>!bench.includes(p)), label:'MID'},
+    {players:sq.fwd.filter(p=>!bench.includes(p)), label:'FWD'},
+  ];
+  rows.forEach(row => {
+    html += `<div class="pitch-row">`;
+    row.players.forEach(pid => {
+      const p = playerInfo[pid];
+      if(!p) return;
+      const jColor = getJerseyColor(p.team);
+      const isCap = pid === sq.captain;
+      const isVC = pid === sq.vc;
+      const isTC = sq.tc && pid === sq.tc;
+      const isDGW = p.dgw;
+      const isConf = p.conf;
+      html += `<div class="player-card ${currentPlayer===pid?'selected':''}" onclick="showPlayer('${pid}')">`;
+      if(isDGW) html += `<span class="dgw-badge">2×</span>`;
+      if(isCap && !isTC) html += `<span class="captain-badge">C</span>`;
+      if(isTC) html += `<span class="captain-badge tc-badge">TC</span>`;
+      if(isConf) html += `<span class="conf-badge">CL</span>`;
+      html += `<div class="jersey" style="background:${jColor}">${getEmoji(p.pos)}</div>`;
+      html += `<div class="player-name">${p.name}</div>`;
+      html += `<div class="player-fix">${p.gws[0]}</div>`;
+      html += `<div class="player-price">${p.price}</div>`;
+      html += `</div>`;
+    });
+    html += `</div>`;
+  });
+  // Bench
+  html += `<div class="bench-label">— BENCH —</div><div class="pitch-row">`;
+  bench.forEach(pid => {
+    const p = playerInfo[pid];
+    if(!p) return;
+    const jColor = getJerseyColor(p.team);
+    const isDGW = p.dgw;
+    html += `<div class="player-card" onclick="showPlayer('${pid}')">`;
+    if(isDGW) html += `<span class="dgw-badge">2×</span>`;
+    html += `<div class="jersey" style="background:${jColor};opacity:0.6">${getEmoji(p.pos)}</div>`;
+    html += `<div class="player-name">${p.name}</div>`;
+    html += `<div class="player-fix">${p.gws[0]}</div>`;
+    html += `<div class="player-price">${p.price}</div>`;
+    html += `</div>`;
+  });
+  html += `</div>`;
+  document.getElementById('pitchRows').innerHTML = html;
+}
+
+function showPlayer(pid) {
+  currentPlayer = pid;
+  const p = playerInfo[pid];
+  if(!p) return;
+  const sq = squads[currentSquad];
+  const jColor = getJerseyColor(p.team);
+  let fdrHtml = `<div class="fdr-row"><span class="fdr-lbl">FDR</span>`;
+  p.fdr.forEach((f,i) => {
+    fdrHtml += `<span class="fdr-cell fdr-${f}">${p.gws[i]||'–'}</span>`;
+  });
+  fdrHtml += `</div>`;
+  let kwHtml = p.keywords.map(k=>`<span class="kw">${k}</span>`).join('');
+  let statsHtml = '';
+  Object.entries(p.stats).forEach(([k,v]) => {
+    const labels = {pts30:'pts (last 7)',xGC:'xGC/game',cs:'CS',form:'Form',xGI:'xGI/game',goals:'Goals',assists:'Assists',xG:'xG last 7'};
+    statsHtml += `<div class="info-stat"><div class="info-stat-val" style="color:${jColor}">${v}</div><div class="info-stat-lbl">${labels[k]||k}</div></div>`;
+  });
+  document.getElementById('infoPanel').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:40px;height:40px;border-radius:50%;background:${jColor};display:flex;align-items:center;justify-content:center;font-size:18px">${getEmoji(p.pos)}</div>
+      <div>
+        <div class="info-name">${p.name}</div>
+        <div class="info-team-pos">${p.team} · ${p.pos} · ${p.price} · Own: ${p.own||'–'}</div>
+      </div>
+    </div>
+    <div class="info-stat-grid">${statsHtml}</div>
+    ${fdrHtml}
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Selection Keywords</div>
+    <div class="info-keywords">${kwHtml}</div>
+    <div class="info-rationale">📊 ${p.rationale}</div>
+  `;
+  document.querySelectorAll('.player-card').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.player-card').forEach(el => {
+    if(el.onclick.toString().includes(`'${pid}'`)) el.classList.add('selected');
+  });
+}
+
+function clearInfoPanel() {
+  currentPlayer = null;
+  document.getElementById('infoPanel').innerHTML = `<div class="info-default">👆 Click a player card to see detailed analysis, stats, and selection rationale</div>`;
+}
+
+// ─────────────────────────────────
+// FIXTURE TABLE
+// ─────────────────────────────────
+const fixtures = [
+  {team:"Arsenal",    gw35:"FUL(H)",    gw36:"-",             gw37:"BUR(H)",   gw38:"CRY(A)",   europe:"UCL SF",  fdr:[2,0,2,3]},
+  {team:"Man City",   gw35:"EVE(A)",    gw36:"BRE(H)+CRY(H)", gw37:"BOU(A)",   gw38:"AVL(H)",   europe:"UCL/FAC", fdr:[3,2,2,4]},
+  {team:"Man Utd",    gw35:"LIV(H)",    gw36:"-",             gw37:"WHU(H)",   gw38:"BRE(H)",   europe:"-",       fdr:[4,0,2,3]},
+  {team:"Liverpool",  gw35:"MUN(A)",    gw36:"-",             gw37:"CHE(H)",   gw38:"AVL(A)",   europe:"UCL SF",  fdr:[4,0,4,3]},
+  {team:"Aston Villa",gw35:"TOT(H)",    gw36:"-",             gw37:"NFO(H)",   gw38:"MCI(A)",   europe:"UEL SF",  fdr:[2,0,2,4]},
+  {team:"C. Palace",  gw35:"BOU(A)",    gw36:"EVE(H)+MCI(A)", gw37:"-",        gw38:"-",        europe:"UECL SF", fdr:[3,2,0,0]},
+  {team:"Brighton",   gw35:"NEW(A)",    gw36:"WOL(H)",        gw37:"LEE(A)",   gw38:"MUN(H)",   europe:"-",       fdr:[3,2,3,3]},
+  {team:"Chelsea",    gw35:"NEW(H)",    gw36:"-",             gw37:"LIV(A)",   gw38:"FUL(H)",   europe:"-",       fdr:[3,0,4,3]},
+  {team:"Nottm Forest",gw35:"BUR(A)",   gw36:"-",             gw37:"AVL(A)",   gw38:"WHU(H)",   europe:"-",       fdr:[2,0,3,2]},
+  {team:"Leeds Utd",  gw35:"BUR(H)",    gw36:"-",             gw37:"MCI(H)",   gw38:"-",        europe:"-",       fdr:[1,0,4,0]},
+  {team:"Everton",    gw35:"MCI(A)",    gw36:"CRY(H)",        gw37:"SUN(H)",   gw38:"TOT(A)",   europe:"-",       fdr:[4,2,2,3]},
+  {team:"Brentford",  gw35:"WHU(H)",    gw36:"MCI(A)",        gw37:"BUR(H)",   gw38:"MUN(A)",   europe:"-",       fdr:[2,4,2,4]},
+  {team:"West Ham",   gw35:"BRE(A)",    gw36:"-",             gw37:"MUN(A)",   gw38:"NFO(A)",   europe:"-",       fdr:[3,0,4,3]},
+  {team:"Spurs",      gw35:"AVL(A)",    gw36:"-",             gw37:"EVE(A)",   gw38:"–",        europe:"-",       fdr:[3,0,3,0]},
+  {team:"Newcastle",  gw35:"BRI(H)",    gw36:"-",             gw37:"CHE(A)",   gw38:"–",        europe:"UEL SF",  fdr:[3,0,4,0]},
+  {team:"Bournemouth",gw35:"CRY(H)",    gw36:"-",             gw37:"MCI(H)",   gw38:"–",        europe:"-",       fdr:[3,0,4,0]},
+  {team:"Fulham",     gw35:"ARS(A)",    gw36:"-",             gw37:"-",        gw38:"CHE(A)",   europe:"-",       fdr:[4,0,0,4]},
+  {team:"Sunderland", gw35:"WHU(H)",    gw36:"-",             gw37:"EVE(A)",   gw38:"–",        europe:"-",       fdr:[3,0,3,0]},
+  {team:"Burnley",    gw35:"LEE(A)",    gw36:"-",             gw37:"NFO(H)",   gw38:"–",        europe:"-",       fdr:[5,0,3,0]},
+  {team:"Wolves",     gw35:"BOU(A)",    gw36:"BRI(A)",        gw37:"-",        gw38:"–",        europe:"-",       fdr:[3,3,0,0]},
+];
+
+function fdrClass(f) {
+  if(f===0) return '';
+  return `fdr-${f}`;
+}
+function fdrDisplay(txt, f) {
+  if(!txt || txt==='-') return '<span style="color:var(--muted)">—</span>';
+  return `<span class="fix-fdr ${fdrClass(f)}">${txt}</span>`;
+}
+
+function renderFixtures() {
+  const tbody = document.getElementById('fixtureBody');
+  tbody.innerHTML = fixtures.map(f => `
+    <tr>
+      <td class="team-col">${f.team}</td>
+      <td>${fdrDisplay(f.gw35,f.fdr[0])}</td>
+      <td>${fdrDisplay(f.gw36,f.fdr[1])}${f.gw36.includes('+')?' <span style="font-size:9px;color:var(--gold);font-weight:700"> DGW★</span>':''}</td>
+      <td>${fdrDisplay(f.gw37,f.fdr[2])}</td>
+      <td>${fdrDisplay(f.gw38,f.fdr[3])}</td>
+      <td style="font-size:11px;color:var(--purple)">${f.europe||'—'}</td>
+    </tr>
+  `).join('');
+}
+
+// ─────────────────────────────────
+// LEAGUE TABLE
+// ─────────────────────────────────
+const tableData = [
+  {pos:1,team:"Arsenal",  P:34,W:22,D:7,L:5,GD:38,Pts:73,form:["W","W","D","W","W"],status:"ucl",mot:"Title Race"},
+  {pos:2,team:"Man City", P:33,W:21,D:8,L:4,GD:34,Pts:71,form:["W","W","W","D","W"],status:"ucl",mot:"Title Race"},
+  {pos:3,team:"Man Utd",  P:34,W:18,D:7,L:9,GD:14,Pts:61,form:["W","D","W","W","W"],status:"ucl",mot:"UCL Chase"},
+  {pos:4,team:"Liverpool",P:34,W:17,D:7,L:10,GD:11,Pts:58,form:["L","W","L","W","D"],status:"ucl",mot:"UCL Chase"},
+  {pos:5,team:"Aston Villa",P:34,W:17,D:7,L:10,GD:9,Pts:58,form:["D","W","L","W","L"],status:"uel",mot:"UEL Chase"},
+  {pos:6,team:"Brighton", P:34,W:16,D:6,L:12,GD:8,Pts:54,form:["W","W","D","W","L"],status:"uel",mot:"Europa Push"},
+  {pos:7,team:"Chelsea",  P:34,W:14,D:9,L:11,GD:2,Pts:51,form:["W","D","L","W","D"],status:"uecl",mot:"Conf League"},
+  {pos:8,team:"Everton",  P:34,W:14,D:6,L:14,GD:-2,Pts:48,form:["L","W","W","L","L"],status:"uecl",mot:"Conf Push"},
+  {pos:9,team:"Nottm Forest",P:34,W:13,D:7,L:14,GD:-1,Pts:46,form:["W","W","W","W","D"],status:"safe",mot:"Secure"},
+  {pos:10,team:"Leeds Utd",P:34,W:11,D:7,L:16,GD:-8,Pts:40,form:["W","W","L","D","W"],status:"safe",mot:"Safety"},
+  {pos:11,team:"Brentford",P:34,W:10,D:9,L:15,GD:-10,Pts:39,form:["L","W","D","W","L"],status:"safe",mot:"Secure"},
+  {pos:12,team:"Newcastle",P:34,W:11,D:6,L:17,GD:-6,Pts:39,form:["L","D","W","L","D"],status:"safe",mot:"UEL Chase"},
+  {pos:13,team:"Bournemouth",P:34,W:10,D:8,L:16,GD:-11,Pts:38,form:["W","D","L","W","D"],status:"safe",mot:"Secure"},
+  {pos:14,team:"C. Palace",P:34,W:10,D:7,L:17,GD:-14,Pts:37,form:["W","L","D","D","W"],status:"safe",mot:"UECL Final"},
+  {pos:15,team:"Sunderland",P:34,W:9,D:9,L:16,GD:-12,Pts:36,form:["L","L","W","D","L"],status:"safe",mot:"Secure"},
+  {pos:16,team:"Fulham",  P:34,W:9,D:9,L:16,GD:-13,Pts:36,form:["L","D","D","W","L"],status:"safe",mot:"Secure"},
+  {pos:17,team:"West Ham",P:34,W:9,D:9,L:16,GD:-17,Pts:36,form:["L","W","L","W","W"],status:"rel",mot:"Survival"},
+  {pos:18,team:"Spurs",   P:34,W:8,D:10,L:16,GD:-18,Pts:34,form:["D","L","L","L","W"],status:"rel",mot:"Survival"},
+  {pos:19,team:"Wolves",  P:34,W:5,D:6,L:23,GD:-36,Pts:21,form:["L","L","D","L","L"],status:"rel2",mot:"RELEGATED"},
+  {pos:20,team:"Burnley", P:34,W:4,D:5,L:25,GD:-44,Pts:17,form:["L","L","L","L","L"],status:"rel2",mot:"RELEGATED"},
+];
+
+function statusBadge(s) {
+  const map = {ucl:'rank-ucl',uel:'rank-uel',uecl:'rank-uecl',rel:'rank-rel',rel2:'rank-rel',safe:'rank-normal'};
+  return map[s]||'rank-normal';
+}
+function motTag(mot) {
+  if(mot.includes('Title')) return `<span class="motivation-tag mot-title">${mot}</span>`;
+  if(mot.includes('UCL')) return `<span class="motivation-tag mot-ucl">${mot}</span>`;
+  if(mot.includes('UEL') || mot.includes('Europa')) return `<span class="motivation-tag mot-uel">${mot}</span>`;
+  if(mot.includes('Conf') || mot.includes('UECL')) return `<span class="motivation-tag mot-conf">${mot}</span>`;
+  if(mot === 'RELEGATED') return `<span class="motivation-tag mot-rel">${mot}</span>`;
+  if(mot.includes('Survival')) return `<span class="motivation-tag mot-rel">${mot}</span>`;
+  return `<span class="motivation-tag mot-safe">${mot}</span>`;
+}
+function formPill(f) {
+  const m = {W:'form-w',D:'form-d',L:'form-l'};
+  return `<div class="${m[f]}">${f}</div>`;
+}
+
+function renderTable() {
+  document.getElementById('tableBody').innerHTML = tableData.map(r => `
+    <tr>
+      <td><div class="rank-badge ${statusBadge(r.status)}">${r.pos}</div></td>
+      <td style="font-weight:700">${r.team}</td>
+      <td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td>
+      <td>${r.GD>0?'+'+r.GD:r.GD}</td>
+      <td style="font-weight:800">${r.Pts}</td>
+      <td><div class="form-pills">${r.form.map(f=>formPill(f)).join('')}</div></td>
+      <td>${r.status==='rel2'?'❌':r.status==='rel'?'⚠️':r.status==='ucl'?'🔵':r.status==='uel'?'🟠':r.status==='uecl'?'🟢':'—'}</td>
+      <td>${motTag(r.mot)}</td>
+    </tr>
+  `).join('');
+}
+
+function showPath(n) {
+  document.querySelectorAll('.chip-bar').forEach((b,i) => b.classList.toggle('active', i===n-1));
+}
+
+// INIT
+renderPitch();
+renderFixtures();
+renderTable();
+</script>
+</body>
+</html>
