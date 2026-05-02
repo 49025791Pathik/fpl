@@ -629,28 +629,28 @@
 // ─────────────────────────────────
 const playerInfo = {
   raya: {
-    name:"Raya", pos:"GKP", team:"Arsenal", price:"£6.1m", own:"51%",
+    name:"Raya", pos:"GKP", team:"Arsenal", price:"£5.9m", own:"51%",
     stats:{pts30:"28","xGC":"0.62","CS":"4","form":"7.0"},
     keywords:["Title race","FUL(H) GW35","Arsenal #1","CS prob ~55%","WholeSeasonForm"],
     rationale:"Arsenal's first-choice GK with title race motivation. Fulham away-form is dire vs top 6. 4 CS in last 7 GWs + aerial dominance. Arsenal's run-in (FUL/WHU/BUR/CRY) is excellent for clean sheet potential.",
     fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
   },
   verbruggen: {
-    name:"Verbruggen", pos:"GKP", team:"Brighton", price:"£5.0m",
+    name:"Verbruggen", pos:"GKP", team:"Brighton", price:"£4.5m",
     own:"12%", stats:{pts30:"22","xGC":"0.71","CS":"3","form":"5.5"},
     keywords:["Brighton Europa push","Cheaper than Henderson","NEW(A) GW35","No CL games","Price value"],
     rationale:"Key upgrade over Henderson — no Conference League risk, cheaper, and Brighton are fighting for Europa League. NEWcastle away is manageable, then WOL(H)/LEE(A)/MUN(H) to close. Safe differential GKP.",
     fdr:[3,2,3,3], gws:["NEW(A)","WOL(H)","LEE(A)","MUN(H)"], dgw:false
   },
   gabriel: {
-    name:"Gabriel", pos:"DEF", team:"Arsenal", price:"£6.5m",
+    name:"Gabriel", pos:"DEF", team:"Arsenal", price:"£7.2m",
     own:"58%", stats:{pts30:"41","xGC":"0.58","cs":"4","form":"8.5"},
     keywords:["Top scoring DEF","185pts season","FUL(H) CS","Set-piece threat","Title race"],
     rationale:"Season's highest-scoring defender at 185 points. Set-piece monster — 3 headed goals this season. Arsenal FUL(H) GW35 = ~55% CS probability. Remains essential through all 4 remaining GWs.",
     fdr:[2,3,2,3], gws:["FUL(H)","WHU(A)","BUR(H)","CRY(A)"], dgw:false
   },
   oreilly: {
-    name:"O'Reilly", pos:"DEF", team:"Man City", price:"£5.1m",
+    name:"O'Reilly", pos:"DEF", team:"Man City", price:"£5.2m",
     own:"32%", stats:{pts30:"44","xGC":"0.70","cs":"4","form":"9.2"},
     keywords:["DGW36 2× games","4G 1A last 7","TC36 PUNT","DefCon 10+ weekly","City essential"],
     rationale:"4 goals + 1 assist in last 7 GWs, consistently approaching DefCon threshold. DGW36 (BRE H + CRY H) makes him a near must-have. Also a legitimate Triple Captain candidate if differentiating from Haaland owners.",
@@ -664,7 +664,7 @@ const playerInfo = {
     fdr:[3,2,4,3], gws:["BOU(A)","EVE(H)+MCI(A)","–","–"], dgw:true, conf:true
   },
   vvd: {
-    name:"Van Dijk", pos:"DEF", team:"Liverpool", price:"£6.7m",
+    name:"Van Dijk", pos:"DEF", team:"Liverpool", price:"£6.2m",
     own:"18%", stats:{pts30:"35","xGC":"0.64","cs":"4","form":"7.2"},
     keywords:["UCL qualification","DefCon 47 last 5","Set-piece goals","Better than Struijk","LIV form"],
     rationale:"Liverpool's defensive anchor with UCL qualification on the line. DefCon 47 in last 5 GWs dwarfs Struijk's 36. Set-piece aerial threat. LIV's MUN(A) GW35 is tough but UCL motivation means no passenger mode — VVD returns in big games.",
@@ -678,21 +678,21 @@ const playerInfo = {
     fdr:[2,4,2,3], gws:["BUR(A)","–","–","–"], dgw:false
   },
   bfernandes: {
-    name:"B. Fernandes", pos:"MID", team:"Man Utd", price:"£10.4m",
+    name:"B. Fernandes", pos:"MID", team:"Man Utd", price:"£10.0m",
     own:"38%", stats:{pts30:"46","xGI":"1.8","goals":"7","assists":"9"},
     keywords:["Captain GW35","5 assists last 6","Set-piece maestro","UCL motivation","LIV(H) big game"],
     rationale:"Only player in last 6 GWs to create more assists than Gross. Captain candidate vs Liverpool at Old Trafford — Man Utd need UCL points. Bruno scores in big match moments. 5 assists in last 6 GWs = consistent route to points.",
     fdr:[4,3,3,3], gws:["LIV(H)","–","WHU(H)","BRE(H)"], dgw:false
   },
   cherki: {
-    name:"Cherki", pos:"MID", team:"Man City", price:"£5.7m",
+    name:"Cherki", pos:"MID", team:"Man City", price:"£5.9m",
     own:"18%", stats:{pts30:"42","xGI":"1.22","goals":"5","assists":"7"},
     keywords:["DGW36 2× games","10pts vs Arsenal","10pts vs Chelsea","Creative burst","City budget mid"],
     rationale:"10-pointers in back-to-back GWs vs Arsenal and Chelsea. DGW36 gives two shots at a haul. 1.22 xGI in recent GWs. Budget City midfielder who enables premium spend elsewhere. Don't need triple City to justify — he fits alongside Haaland + O'Reilly.",
     fdr:[3,2,2,4], gws:["EVE(A)","BRE(H)+CRY(H)","BOU(A)","AVL(H)"], dgw:true
   },
   rogers: {
-    name:"Rogers", pos:"MID", team:"Aston Villa", price:"£6.4m",
+    name:"Rogers", pos:"MID", team:"Aston Villa", price:"£7.5m",
     own:"22%", stats:{pts30:"38","xGI":"1.35","goals":"6","assists":"7"},
     keywords:["TOT(H) GW35","Villa UCL push","Set-piece taker","GW37 NFO(H)","Strong run-in"],
     rationale:"Villa face Spurs at home in GW35 — Spurs' only win of 2026 was just last week, still very poor away form. Rogers is the set-piece maestro for Villa. UCL motivation drives Villa attack hard in every remaining game.",
@@ -706,7 +706,7 @@ const playerInfo = {
     fdr:[4,2,3,2], gws:["MCI(A)","EVE(H)","SUN(H)","TOT(A)"], dgw:true
   },
   haaland: {
-    name:"Haaland", pos:"FWD", team:"Man City", price:"£14.5m",
+    name:"Haaland", pos:"FWD", team:"Man City", price:"£14.6m",
     own:"67%", stats:{pts30:"48","xG":"3.8","goals":"12","form":"11.2"},
     keywords:["#1 FPL scorer 212pts","TC target GW36","DGW36 2× games","Title race drive","Never miss"],
     rationale:"212 FPL points — highest scorer this season. Back-to-back goal scorer in GW33/34. City title race means full attacking intensity in every game. TC GW36 with two home games is the ceiling play: could return 20+ triple-captain points.",
@@ -719,8 +719,15 @@ const playerInfo = {
     rationale:"3G 1A in last 4 home games. West Ham travel to Brentford in desperate relegation form — open game expected. Thiago is a reliable 6-8pt differential captain option. Good budget forward pick with scoring run.",
     fdr:[2,3,3,3], gws:["WHU(H)","–","BUR(A)","–"], dgw:false
   },
-  dcl: {
-    name:"Calvert-Lewin", pos:"FWD", team:"Leeds", price:"£6.1m",
+  welbeck: {
+    name:"Welbeck", pos:"FWD", team:"Brighton", price:"£6.2m",
+    own:"11%", stats:{pts30:"29","xG":"1.4","goals":"7","form":"6.5"},
+    keywords:["Brighton Europa push","2G vs Newcastle reverse","NCL(A) GW35","No UECL risk","Budget FWD"],
+    rationale:"Scored twice vs Newcastle in the reverse fixture — ideal timing for GW35 (NEWcastle away again). Brighton chasing Europa League, Welbeck is their main striker. No conference league fatigue. Good budget alternative to premium forwards.",
+    fdr:[3,2,3,3], gws:["NCL(A)","WOL(H)","LEE(A)","MUN(H)"], dgw:false
+  },
+  calvert_lewin: {
+    name:"Calvert-Lewin", pos:"FWD", team:"Leeds", price:"£5.7m",
     own:"17%", stats:{pts30:"32","xG":"1.62","goals":"10","form":"7.0"},
     keywords:["BUR(H) GW35 relegated","xG 1.62 last 3","Leeds safety motivation","Aerial threat","Budget FWD"],
     rationale:"Over 1 xG in each of his last 3 PL games — the shot volume is building. Leeds vs Burnley GW35: Burnley are relegated, Leeds desperate for mathematical safety. One of the best FDR fixtures of the entire run-in.",
@@ -755,11 +762,18 @@ const playerInfo = {
     fdr:[2,3,3,4], gws:["WHU vs BRE(A)","–","MUN(H)","–"], dgw:false
   },
   lacroix: {
-    name:"Lacroix", pos:"DEF", team:"Crys. Palace", price:"£5.1m",
-    own:"9%", stats:{pts30:"29","xGC":"0.82","cs":"3","form":"6.2"},
-    keywords:["DGW36 bench option","Palace DEF","UECL semi risk noted","Budget Palace DEF","Bench Boost fodder"],
-    rationale:"Budget Palace defender for DGW36 bench during Bench Boost strategy. EVE(H) fixture especially strong for CS potential. Risk: UECL fixture (7 May) between DGW36 games — fatigue factor for Palace players.",
-    fdr:[3,2,4,3], gws:["BOU(A)","EVE(H)+MCI(A)","–","–"], dgw:true, conf:true
+    name:"Lacroix", pos:"DEF", team:"Crystal Palace", price:"£5.1m",
+    own:"6%", stats:{pts30:"22","xGC":"0.78","cs":"3","form":"5.8"},
+    keywords:["Palace DGW36","DefCon monster","Cheap DEF bench","CRY EVE(H) DGW","Value pick"],
+    rationale:"Crystal Palace budget defender at £5.1m. DGW36 doubles vs Everton(H) and Man City(A) — clean sheet upside in the home leg. DefCon points machine. Bench Boost fodder in DGW36.",
+    fdr:[3,2,4,2], gws:["BOU(A)","EVE(H)/MCI(A)","BRE(A)","ARS(H)"], dgw:true
+  },
+  hwilson: {
+    name:"H. Wilson", pos:"MID", team:"Fulham", price:"£6.0m",
+    own:"8%", stats:{pts30:"28","xGI":"1.1","goals":"7","assists":"5"},
+    keywords:["Fulham Europa push","72pts since GW20","ARS(A) bench","Run-in form","Budget bench MID"],
+    rationale:"72 FPL points since GW20 — only 4 midfielders ahead of him. Fulham chasing Europe, Wilson carrying their attack. Benched GW35 vs Arsenal then activates through GW36-38. Good value bench mid.",
+    fdr:[4,3,3,3], gws:["ARS(A)","–","–","NEW(H)"], dgw:false
   }
 };
 
@@ -769,25 +783,25 @@ const playerInfo = {
 const squads = {
   A: {
     label:"Squad A — WC35 + BB36 (Volume)",
-    budget:"£99.8m",
-    doublers:6,
+    budget:"£105.4m",
+    doublers:5,
     gkp:["raya","verbruggen"],
-    def:["gabriel","oreilly","munoz","vvd","tavernier"],
-    mid:["bfernandes","cherki","rogers","saka","dewsbury_hall"],
-    fwd:["haaland","thiago","dcl"],
-    bench:["verbruggen","tavernier","dewsbury_hall","dcl"],
+    def:["gabriel","oreilly","munoz","lacroix","vvd"],
+    mid:["bfernandes","cherki","rogers","saka","hwilson"],
+    fwd:["haaland","calvert_lewin","welbeck"],
+    bench:["verbruggen","munoz","lacroix","hwilson"],
     captain:"bfernandes", vc:"haaland",
-    note:"6 DGW36 doublers (Haaland, O'Reilly, Cherki, Muñoz, Lacroix swap, DCL). BB36 is the activation chip."
+    note:"5 DGW36 doublers (Haaland, O'Reilly, Cherki, Muñoz bench, KDH bench). BB36 activation chip. Wilson benched GW35 vs Arsenal."
   },
   B: {
     label:"Squad B — WC35 + TC36 (Ceiling)",
     budget:"£103.0m",
     doublers:3,
     gkp:["raya","verbruggen"],
-    def:["gabriel","oreilly","vvd","munoz","tavernier"],
+    def:["gabriel","oreilly","vvd","munoz","lacroix"],
     mid:["bfernandes","cherki","saka","gross","bowen"],
     fwd:["haaland","gyokeres","thiago"],
-    bench:["verbruggen","tavernier","gross","gyokeres"],
+    bench:["verbruggen","lacroix","gross","gyokeres"],
     captain:"bfernandes", vc:"haaland", tc:"haaland",
     note:"TC Haaland GW36 — ceiling of 20-28pts from single player across 2 home games. Fewer doublers but elite premium spine."
   },
@@ -796,10 +810,10 @@ const squads = {
     budget:"£99.0m",
     doublers:4,
     gkp:["raya","verbruggen"],
-    def:["gabriel","oreilly","vvd","munoz","tavernier"],
+    def:["gabriel","oreilly","vvd","munoz","lacroix"],
     mid:["bfernandes","cherki","rogers","saka","gross"],
-    fwd:["haaland","dcl","bowen"],
-    bench:["verbruggen","tavernier","gross","bowen"],
+    fwd:["haaland","calvert_lewin","bowen"],
+    bench:["verbruggen","lacroix","gross","bowen"],
     captain:"bfernandes", vc:"haaland",
     note:"Save BB for GW37 where Man City face Brentford away and Brighton face Wolves at home — slightly easier single-GW slate."
   }
